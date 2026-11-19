@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSDW Challenges</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #8884;
+    }
+
+    .challenge-name {
+      flex: 1;
+    }
+
+    label {
+      white-space: nowrap;
+    }
+
+    input {
+      margin-right: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>RSDW Challenges</h1>
+
+  <ul>
+    <li>
+      <span class="challenge-name">Challenge 1</span>
+      <label><input type="checkbox" data-key="challenge-1-normal"> Normal</label>
+      <label><input type="checkbox" data-key="challenge-1-hard"> Hard</label>
+    </li>
+    <li>
+      <span class="challenge-name">Challenge 2</span>
+      <label><input type="checkbox" data-key="challenge-2-normal"> Normal</label>
+      <label><input type="checkbox" data-key="challenge-2-hard"> Hard</label>
+    </li>
+  </ul>
+
+  <script>
+    document.querySelectorAll("input[data-key]").forEach(box => {
+      const key = "rsdw-" + box.dataset.key;
+      box.checked = localStorage.getItem(key) === "true";
+      box.addEventListener("change", () => {
+        localStorage.setItem(key, box.checked);
+      });
+    });
+  </script>
+</body>
+</html>
