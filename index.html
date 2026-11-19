@@ -11,52 +11,70 @@
     }
 
     body {
-      max-width: 700px;
+      max-width: 900px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
 
-    ul {
-      padding: 0;
-      list-style: none;
-    }
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 0;
+    .challenge {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 220px) auto auto;
+      align-items: start;
+      gap: 1rem;
+      padding: 1rem 0;
       border-bottom: 1px solid #8884;
     }
 
-    .challenge-name {
-      flex: 1;
+    .challenge-content h2 {
+      margin: 0 0 0.25rem;
+    }
+
+    .challenge-content p {
+      margin: 0.25rem 0;
+    }
+
+    .challenge-content ul,
+    .challenge-content ol {
+      margin: 0.25rem 0;
+    }
+
+    .challenge-image {
+      display: block;
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 6px;
     }
 
     label {
       white-space: nowrap;
+      margin-top: 0.25rem;
     }
 
     input {
       margin-right: 0.25rem;
     }
+
+    .error {
+      color: #c33;
+    }
+
+    @media (max-width: 600px) {
+      .challenge {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+      }
+
+      .challenge-image {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: 320px;
+      }
+    }
   </style>
 </head>
 <body>
   <h1>RSDW Challenges</h1>
-
-  <ul>
-    <li>
-      <span class="challenge-name">Challenge 1</span>
-      <label><input type="checkbox" data-key="challenge-1-normal"> Normal</label>
-      <label><input type="checkbox" data-key="challenge-1-hard"> Hard</label>
-    </li>
-    <li>
-      <span class="challenge-name">Challenge 2</span>
-      <label><input type="checkbox" data-key="challenge-2-normal"> Normal</label>
-      <label><input type="checkbox" data-key="challenge-2-hard"> Hard</label>
-    </li>
-  </ul>
+  <main id="challenges"></main>
 
   <script>
     const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
@@ -71,13 +89,125 @@
       return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
     }
 
-    document.querySelectorAll("input[data-key]").forEach(box => {
-      const cookieName = `rsdw-${box.dataset.key}`;
-      box.checked = getCookie(cookieName) === "true";
-      box.addEventListener("change", () => {
-        document.cookie = `${cookieName}=${box.checked}${cookieOptions}`;
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "challenge";
+    }
+
+    function escapeHtml(text) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      return span.innerHTML;
+    }
+
+    function inlineMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function markdownFragment(markdown) {
+      const lines = markdown.trim().split(/\r?\n/);
+      let html = "";
+      let listType = null;
+
+      for (const line of lines) {
+        const unordered = line.match(/^[-*+]\s+(.*)$/);
+        const ordered = line.match(/^\d+[.)]\s+(.*)$/);
+
+        if (unordered || ordered) {
+          const nextType = unordered ? "ul" : "ol";
+          if (listType !== nextType) {
+            if (listType) html += `</${listType}>`;
+            html += `<${nextType}>`;
+            listType = nextType;
+          }
+          html += `<li>${inlineMarkdown((unordered || ordered)[1])}</li>`;
+        } else {
+          if (listType) {
+            html += `</${listType}>`;
+            listType = null;
+          }
+          if (line.trim()) html += `<p>${inlineMarkdown(line)}</p>`;
+        }
+      }
+
+      if (listType) html += `</${listType}>`;
+      return html;
+    }
+
+    function renderMarkdown(markdown) {
+      const container = document.getElementById("challenges");
+      const sections = markdown.split(/^##\s+(.+)$/gm);
+
+      container.replaceChildren();
+
+      for (let i = 1; i < sections.length; i += 2) {
+        const title = sections[i].trim();
+        let body = sections[i + 1] || "";
+        const key = slugify(title);
+        const imageMatch = body.match(/^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$/m);
+        let image = null;
+
+        if (imageMatch) {
+          body = body.replace(imageMatch[0], "");
+          const imageUrl = imageMatch[2].trim();
+          if (!/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(imageUrl)) {
+            image = document.createElement("img");
+            image.className = "challenge-image";
+            image.alt = imageMatch[1] || `${title} image`;
+            image.src = imageUrl;
+            image.addEventListener("error", () => image.remove());
+          }
+        }
+
+        const challenge = document.createElement("article");
+        challenge.className = "challenge";
+
+        const content = document.createElement("div");
+        content.className = "challenge-content";
+        content.innerHTML = `<h2>${escapeHtml(title)}</h2>${markdownFragment(body)}`;
+        challenge.append(content);
+        if (image) challenge.append(image);
+
+        for (const [difficulty, label] of [["normal", "Normal"], ["hard", "Hard"]]) {
+          const checkboxLabel = document.createElement("label");
+          const checkbox = document.createElement("input");
+          const cookieName = `rsdw-${key}-${difficulty}`;
+
+          checkbox.type = "checkbox";
+          checkbox.checked = getCookie(cookieName) === "true";
+          checkbox.addEventListener("change", () => {
+            document.cookie = `${cookieName}=${checkbox.checked}${cookieOptions}`;
+          });
+
+          checkboxLabel.append(checkbox, ` ${label}`);
+          challenge.append(checkboxLabel);
+        }
+
+        container.append(challenge);
+      }
+
+      if (!container.hasChildNodes()) {
+        container.innerHTML = '<p>No challenges found. Add headings starting with <code>##</code> to challenges.md.</p>';
+      }
+    }
+
+    fetch("challenges.md")
+      .then(response => {
+        if (!response.ok) throw new Error(`Could not load challenges.md (${response.status})`);
+        return response.text();
+      })
+      .then(renderMarkdown)
+      .catch(error => {
+        document.getElementById("challenges").innerHTML =
+          `<p class="error">${escapeHtml(error.message)}</p>`;
       });
-    });
   </script>
 </body>
 </html>
