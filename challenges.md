@@ -1,7 +1,11 @@
-## Challenge 1
+## ~~Mod~~ Mossdog
 
-Describe Challenge 1 here.
+Describe the challenge here.
 
-## Challenge 2
+## Mod Skips
 
-Describe Challenge 2 here.
+Describe the challenge here.
+
+## Mod Gifted
+
+Describe the challenge here.
