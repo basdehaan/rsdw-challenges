@@ -55,6 +55,18 @@
       margin-right: 0.25rem;
     }
 
+    footer {
+      margin-top: 2rem;
+      padding: 1rem 0;
+      border-top: 1px solid #8884;
+      color: #888;
+      font-size: 0.875rem;
+    }
+
+    footer p {
+      margin: 0.25rem 0;
+    }
+
     .error {
       color: #c33;
     }
@@ -75,6 +87,7 @@
 <body>
   <h1>RSDW Challenges</h1>
   <main id="challenges"></main>
+  <footer id="disclaimers" aria-label="Disclaimers"></footer>
 
   <script>
     const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
@@ -207,6 +220,19 @@
       .then(renderMarkdown)
       .catch(error => {
         document.getElementById("challenges").innerHTML =
+          `<p class="error">${escapeHtml(error.message)}</p>`;
+      });
+
+    fetch("disclaimers.md")
+      .then(response => {
+        if (!response.ok) throw new Error(`Could not load disclaimers.md (${response.status})`);
+        return response.text();
+      })
+      .then(markdown => {
+        document.getElementById("disclaimers").innerHTML = markdownFragment(markdown);
+      })
+      .catch(error => {
+        document.getElementById("disclaimers").innerHTML =
           `<p class="error">${escapeHtml(error.message)}</p>`;
       });
   </script>
