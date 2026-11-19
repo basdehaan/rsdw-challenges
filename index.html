@@ -105,6 +105,7 @@
 
     function inlineMarkdown(text) {
       return escapeHtml(text)
+        .replace(/~~(.+?)~~/g, "<del>$1</del>")
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/\*(.+?)\*/g, "<em>$1</em>")
         .replace(/`(.+?)`/g, "<code>$1</code>")
@@ -171,7 +172,7 @@
 
         const content = document.createElement("div");
         content.className = "challenge-content";
-        content.innerHTML = `<h2>${escapeHtml(title)}</h2>${markdownFragment(body)}`;
+        content.innerHTML = `<h2>${inlineMarkdown(title)}</h2>${markdownFragment(body)}`;
         challenge.append(content);
         if (image) challenge.append(image);
 
