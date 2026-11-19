@@ -59,11 +59,23 @@
   </ul>
 
   <script>
+    const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
+      location.protocol === "https:" ? "; Secure" : ""
+    }`;
+
+    function getCookie(name) {
+      const prefix = `${name}=`;
+      const cookie = document.cookie
+        .split("; ")
+        .find(item => item.startsWith(prefix));
+      return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
+    }
+
     document.querySelectorAll("input[data-key]").forEach(box => {
-      const key = "rsdw-" + box.dataset.key;
-      box.checked = localStorage.getItem(key) === "true";
+      const cookieName = `rsdw-${box.dataset.key}`;
+      box.checked = getCookie(cookieName) === "true";
       box.addEventListener("change", () => {
-        localStorage.setItem(key, box.checked);
+        document.cookie = `${cookieName}=${box.checked}${cookieOptions}`;
       });
     });
   </script>
