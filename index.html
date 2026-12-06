@@ -17,12 +17,35 @@
     }
 
     .challenge {
+      position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(120px, 220px) auto auto;
       align-items: start;
       gap: 1rem;
-      padding: 1rem 0;
+      padding: 1rem;
       border-bottom: 1px solid #8884;
+      border-radius: 6px;
+      background-color: #252525;
+      color: #fff;
+    }
+
+    .challenge::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      border-radius: inherit;
+      background-image:
+        linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+        var(--challenge-background, none);
+      background-position: center;
+      background-size: cover;
+      content: "";
+    }
+
+    .challenge > * {
+      position: relative;
+      z-index: 1;
     }
 
     .challenge-content h2 {
@@ -104,7 +127,7 @@
 
   <script>
     const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
-      location.protocol === "https:" ? "Secure" : ""
+      location.protocol === "https:" ? " Secure" : ""
     }`;
 
     marked.setOptions({
@@ -169,6 +192,8 @@
 
         const challenge = document.createElement("article");
         challenge.className = "challenge";
+        // Add an image at images/<heading-slug>.jpg, e.g. images/1-mossdog.jpg.
+        challenge.style.setProperty("--challenge-background", `url("images/${key}.jpg")`);
 
         const content = document.createElement("div");
         content.className = "challenge-content";
