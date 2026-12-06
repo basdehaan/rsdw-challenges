@@ -1,4 +1,4 @@
-## ~~Mod~~ Mossdog
+## Mossdog
 
 > I want to see someone do the entire campaign with just tools and the wooden sword. Naked.
 
@@ -12,7 +12,7 @@
 
 ## Mod Skips
 
-I'd suggest a loot/murder goblin run.
+> I'd suggest a loot/murder goblin run.
 
 - You can't repair any weapons or armour.
 - You can't craft the same weapon Type more then once. 
