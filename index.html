@@ -132,7 +132,7 @@
 
   <script>
     const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
-      location.protocol === "https:" ? "Secure" : ""
+      location.protocol === "https:" ? " Secure" : ""
     }`;
 
     marked.setOptions({
@@ -170,19 +170,19 @@
       return DOMPurify.sanitize(marked.parseInline(markdown));
     }
 
+    function renderIntroduction(markdown) {
+      const firstHeadingIndex = markdown.search(/^##\s+/m);
+      const introduction = firstHeadingIndex === -1
+        ? markdown
+        : markdown.slice(0, firstHeadingIndex);
+
+      document.getElementById("introduction").innerHTML = renderMarkdown(introduction.trim());
+      return firstHeadingIndex === -1 ? "" : markdown.slice(firstHeadingIndex);
+    }
+
     function renderChallenges(markdown) {
       const container = document.getElementById("challenges");
-      const introduction = document.getElementById("introduction");
-      const firstHeading = /^##\s+/m.exec(markdown);
-
-      if (firstHeading) {
-        introduction.innerHTML = renderMarkdown(markdown.slice(0, firstHeading.index).trim());
-        markdown = markdown.slice(firstHeading.index);
-      } else {
-        introduction.innerHTML = renderMarkdown(markdown.trim());
-        markdown = "";
-      }
-
+      markdown = renderIntroduction(markdown);
       const sections = markdown.split(/^##\s+(.+)$/gm);
 
       container.replaceChildren();
