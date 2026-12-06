@@ -1,6 +1,6 @@
 ## Mossdog
 
-> I want to see someone do the entire campaign with just tools and the wooden sword. Naked.
+> *I want to see someone do the entire campaign with just tools and the wooden sword. Naked.*
 
 - Wooden Training Sword only.
 - No gear.
@@ -9,6 +9,7 @@
 - No upgrading the Wooden Training Sword.
 - Magic and Ranged spells are allowed.
 - Magic and Ranged experience only from quest rewards.
+
 
 ## Mod Skips
 
@@ -21,6 +22,7 @@
 - You can only craft a weapon/armour that enemies you have killed are either holding/wearing or drop. 
 - You can get quest/loot weapons but previous rules apply
 
+
 _A real goblin hords real valuables._
 
 - You can only progress to the next area once you have collect 1 rare item in that zone.
@@ -32,6 +34,7 @@ _A real goblin hords real valuables._
 	- Umbral Sands > Kothaar-Ket
 
 Each must be in your loot cave/cabin, treasured and adorned on display.
+
 
 ## Mod Gifted
 
