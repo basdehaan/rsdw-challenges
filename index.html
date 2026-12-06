@@ -16,6 +16,10 @@
       padding: 0 1rem;
     }
 
+    .introduction p {
+      margin: 0.25rem 0;
+    }
+
     .challenge {
       position: relative;
       isolation: isolate;
@@ -122,12 +126,13 @@
 </head>
 <body>
   <h1>RSDW Challenges</h1>
+  <div id="introduction" class="introduction"></div>
   <main id="challenges"></main>
   <footer id="disclaimers" aria-label="Disclaimers"></footer>
 
   <script>
     const cookieOptions = `; Path=/; Max-Age=31536000; SameSite=Lax${
-      location.protocol === "https:" ? " Secure" : ""
+      location.protocol === "https:" ? "Secure" : ""
     }`;
 
     marked.setOptions({
@@ -167,6 +172,17 @@
 
     function renderChallenges(markdown) {
       const container = document.getElementById("challenges");
+      const introduction = document.getElementById("introduction");
+      const firstHeading = /^##\s+/m.exec(markdown);
+
+      if (firstHeading) {
+        introduction.innerHTML = renderMarkdown(markdown.slice(0, firstHeading.index).trim());
+        markdown = markdown.slice(firstHeading.index);
+      } else {
+        introduction.innerHTML = renderMarkdown(markdown.trim());
+        markdown = "";
+      }
+
       const sections = markdown.split(/^##\s+(.+)$/gm);
 
       container.replaceChildren();
