@@ -4,7 +4,7 @@ I’m keeping track of these challenges here as a player and Discord moderator (
 
 Once secure servers launch, I’ll redo all of the challenges on a secure server.
 
-## Mossdog
+## 1. Mossdog
 
 > I want to see someone do the entire campaign with just tools and the wooden sword. Naked.
 
@@ -17,7 +17,7 @@ Once secure servers launch, I’ll redo all of the challenges on a secure server
 - Magic and Ranged experience only from quest rewards.
 
 
-## Mod Skips
+## 2. Mod Skips
 
 > I'd suggest a loot/murder goblin run.
 
@@ -42,7 +42,7 @@ Once secure servers launch, I’ll redo all of the challenges on a secure server
 Each must be in your loot cave/cabin, treasured and adorned on display.
 
 
-## Mod Gifted
+## 3. Mod Gifted
 
 > 100 kills only - You're only allowed to kill 100 creatures in the entire run. You'd have to calculate mandatory bosses into the equation and figure out how many animals to kill for food. You'd have to be mindful of killing enemies that are attacking you. 100 might be too low. I could see it being 500 instead. 
 
