@@ -1,6 +1,6 @@
 ## Mossdog
 
-> *I want to see someone do the entire campaign with just tools and the wooden sword. Naked.*
+> I want to see someone do the entire campaign with just tools and the wooden sword. Naked.
 
 - Wooden Training Sword only.
 - No gear.
@@ -23,7 +23,7 @@
 - You can get quest/loot weapons but previous rules apply
 
 
-_A real goblin hords real valuables._
+##### _A real goblin hords real valuables._
 
 - You can only progress to the next area once you have collect 1 rare item in that zone.
 
