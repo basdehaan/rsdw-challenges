@@ -56,6 +56,6 @@ Each must be in your loot cave/cabin, treasured and adorned on display.
 
 > I just want to see you block everything you can, and use that to kill stuff 😈
 
-- Until Velgar, all damage must be from special attacks after a succesful parry.
+- Until Velgar, all damage must be from Visceral Attacks after a succesful parry.
 - After Velgar, all damage must come from special effects from shields.
 - Any unparryable enemy (rangers, necromancers, bosses) can be killed normally
