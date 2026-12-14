@@ -51,3 +51,11 @@ Each must be in your loot cave/cabin, treasured and adorned on display.
 - Adds in boss fight do count towards the limit
 - No skipping any part of the main quest line
 - Monsters killed by other monsters only count if you dealt damage to them
+
+## 4. Mod Glae
+
+> I just want to see you block everything you can, and use that to kill stuff 😈
+
+- Until Velgar, all damage must be from special attacks after a succesful parry.
+- After Velgar, all damage must come from special effects from shields.
+- Any unparryable enemy (rangers, necromancers, bosses) can be killed normally
